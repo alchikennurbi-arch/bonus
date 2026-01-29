@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+      }
+    </style>
+  </head>
+
+  <body>
+    <input type="text" placeholder="write" class="text" />
+    <button class="btn">Click me!</button>
+    <div class="container"></div>
+    <script>
+      const add = document.querySelector("#add");
+      const type = document.querySelector("#type");
+      const container = document.querySelector(".btn1");
+
+      const photos = {
+        "wake up": "assets/0025B806-FC62-48D8-B33B-EEF374DC8303.jpeg",
+        "drink water": "assets/18625549-7CC0-40F9-8721-62754C8DA02C.jpeg",
+        study: "assets/F14BFF07-E154-4AC2-B752-570B8232ECF6.jpeg",
+        default: "assets/EF17F0A0-7676-4D6B-AD9B-1C61C04212A5.jpeg",
+      };
+
+      add.addEventListener("click", () => {
+        const value = type.value.trim().toLowerCase();
+        if (!value) return;
+
+        const imgSrc = photos[value] || photos["default"];
+        const displayText = value
+          .split(" ")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" ");
+
+        const box = document.createElement("div");
+        box.style = `
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid rgb(248, 183, 196);
+  `;
+
+        box.innerHTML = `
+    <p style="font-size: x-small">06:00</p>
+    <img style="width: 50px; border-radius: 50px" src="${imgSrc}" alt="" />
+    <h2 class="text"><b>${displayText}</b></h2>
+    <div class="check" style="
+        background-color: white;
+        border-radius: 50px;
+        color: white;
+        border: 2px solid rgb(248, 183, 196);
+        width: 25px;
+        text-align:center;
+        cursor:pointer;
+        font-size: 18px;
+        line-height: 22px;
+      ">✓</div>
+  `;
+
+        // кружокты басқанда мәтіннің үстінен сызық
+        const check = box.querySelector(".check");
+        const text = box.querySelector(".text");
+        check.addEventListener("click", () => {
+          text.style.textDecoration = "line-through";
+          text.style.color = "red"; // қызыл сызық сияқты көрсету
+        });
+
+        container.appendChild(box);
+        type.value = "";
+      });
+    </script>
+  </body>
+</html>
